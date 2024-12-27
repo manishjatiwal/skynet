@@ -2,6 +2,9 @@ const Resolve = require('path').resolve
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const WebpackManifestPlugin = require('webpack-manifest-plugin').WebpackManifestPlugin
 const webpack = require('webpack')
+const createRoutes = require('./create-routes')
+
+createRoutes()
 
 module.exports = {
     entry: Resolve(__dirname, '..', 'src/client/index.tsx'),

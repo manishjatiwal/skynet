@@ -1,20 +1,17 @@
 import { Link } from 'react-router'
 import Routes from './routes'
-import { useState } from 'react'
+import routes from './routes/list'
 
 function App() {
-    const [comp, setComp] = useState<any>(null)
-    const handleClick = () => {
-        import('./test').then((module) => setComp({ Comp: module.default }))
-    }
     return (
         <div>
-            {comp ? <comp.Comp /> : null}
-            <button type='button' onClick={handleClick}>
-                Load
-            </button>
-            <Link to='/account'>Account</Link>
-            <Link to='/'>Home</Link>
+            <ul>
+                {routes.map((route) => (
+                    <li>
+                        <Link to={route.path}>{route.path}</Link>
+                    </li>
+                ))}
+            </ul>
             <Routes />
         </div>
     )
