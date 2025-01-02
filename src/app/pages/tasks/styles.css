@@ -1,0 +1,100 @@
+.task-container {
+    margin: 16px auto;
+    max-width: 500px;
+    width: 85vw;
+
+    h1 {
+        text-align: center;
+    }
+
+    .input {
+        background: white;
+        border: 1px solid gray;
+        border-radius: 0;
+        font-size: 24px;
+        padding: 16px;
+        padding-left: 60px;
+        width: 100%;
+    }
+
+    .list-container {
+        font-size: 24px;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+
+        .list-item {
+            border: 1px solid gray;
+            border-top: 0;
+            position: relative;
+            width: 100%;
+            z-index: 1;
+
+            input[type='checkbox'] {
+                height: 24px;
+                left: 32px;
+                margin: 0;
+                position: absolute;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 24px;
+                z-index: 2;
+            }
+
+            input[type='text'] {
+                background: white;
+                border: none;
+                font-size: 24px;
+                outline: none;
+                padding: 16px;
+                padding-left: 60px;
+                width: 100%;
+            }
+
+            button {
+                background: transparent;
+                border: none;
+                color: gray;
+                cursor: pointer;
+                font-size: 24px;
+                padding: 0;
+                position: absolute;
+                right: 4px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 24px;
+                z-index: 2;
+            }
+
+            &.done {
+                input[type='text'] {
+                    text-decoration: line-through;
+                }
+            }
+        }
+    }
+
+    .actions {
+        align-items: center;
+        border: 1px solid gray;
+        border-top: none;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        height: 60px;
+        padding: 0 16px;
+
+        button {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0;
+            padding: 8px 6px;
+
+            &.active {
+                border: 1px solid red;
+            }
+        }
+    }
+}

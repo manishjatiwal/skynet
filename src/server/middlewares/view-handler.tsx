@@ -9,7 +9,7 @@ import { StaticRouter } from 'react-router'
 
 async function render(request: Request, response: Response) {
     const { pipe } = renderToPipeableStream(
-        <Html assets={{ links: [] }}>
+        <Html assets={{ links: [manifest['main.css']] }}>
             <StaticRouter location={request.path}>
                 <App />
             </StaticRouter>

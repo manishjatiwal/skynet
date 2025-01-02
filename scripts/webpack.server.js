@@ -13,6 +13,10 @@ module.exports = {
                 exclude: /node_modules/,
                 test: /\.[tj]sx?$/,
                 use: { loader: 'ts-loader' }
+            },
+            {
+                test: /\.css$/i,
+                use: 'null-loader'
             }
         ]
     },

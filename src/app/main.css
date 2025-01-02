@@ -1,0 +1,8 @@
+* {
+    box-sizing: border-box;
+    user-select: none !important;
+}
+
+body {
+    margin: 0;
+}

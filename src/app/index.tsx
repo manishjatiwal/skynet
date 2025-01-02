@@ -1,20 +1,8 @@
-import { Link } from 'react-router'
 import Routes from './routes'
-import routes from './routes/list'
+import './main.css'
 
 function App() {
-    return (
-        <div>
-            <ul>
-                {routes.map((route) => (
-                    <li>
-                        <Link to={route.path}>{route.path}</Link>
-                    </li>
-                ))}
-            </ul>
-            <Routes />
-        </div>
-    )
+    return <Routes />
 }
 
 export default App

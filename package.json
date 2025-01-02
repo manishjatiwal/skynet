@@ -4,13 +4,11 @@
     "description": "MJ UIVerse",
     "main": "index.js",
     "scripts": {
-        "client": "webpack -w -c ./scripts/webpack.client.js",
-        "dev": "nodemon ./dist/server/index.js",
-        "server": "webpack -w -c ./scripts/webpack.server.js"
+        "dev:c": "webpack -w -c ./scripts/webpack.client.js",
+        "dev:s": "webpack -w -c ./scripts/webpack.server.js",
+        "serve": "nodemon ./dist/server/index.js"
     },
-    "keywords": [
-        "skynet"
-    ],
+    "keywords": ["skynet"],
     "author": "MJ",
     "license": "MIT",
     "dependencies": {
@@ -26,7 +24,11 @@
         "@types/express": "^5.0.0",
         "@types/react": "^19.0.0",
         "@types/react-dom": "^19.0.0",
+        "autoprefixer": "^10.4.20",
+        "css-loader": "^7.1.2",
+        "mini-css-extract-plugin": "^2.9.2",
         "nodemon": "^3.1.9",
+        "null-loader": "^4.0.1",
         "prettier": "^3.4.2",
         "ts-loader": "^9.5.1",
         "tsconfig-paths-webpack-plugin": "^4.2.0",

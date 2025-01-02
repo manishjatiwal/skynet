@@ -2,6 +2,7 @@ const Resolve = require('path').resolve
 const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin')
 const WebpackManifestPlugin = require('webpack-manifest-plugin').WebpackManifestPlugin
 const webpack = require('webpack')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const createRoutes = require('./create-routes')
 
 createRoutes()
@@ -15,6 +16,16 @@ module.exports = {
                 exclude: /node_modules/,
                 test: /\.[tj]sx?$/,
                 use: 'ts-loader'
+            },
+            {
+                test: /\.css$/i,
+                use: [
+                    {
+                        loader: MiniCssExtractPlugin.loader,
+                        options: { publicPath: '/' }
+                    },
+                    'css-loader'
+                ]
             }
         ]
     },
@@ -39,6 +50,11 @@ module.exports = {
         publicPath: '/'
     },
     plugins: [
+        new MiniCssExtractPlugin({
+            filename: 'css/[name]-[chunkhash].css',
+            chunkFilename: 'css/[name]-[chunkhash].css'
+        }),
+
         new WebpackManifestPlugin({
             fileName: Resolve(__dirname, '..', 'src/server/manifest.json'),
             prettyPrint: true,

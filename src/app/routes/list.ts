@@ -8,7 +8,7 @@ export default [
         "componentPath": "/portfolio/page.tsx"
     },
     {
-        "path": "/todo",
-        "componentPath": "/todo/page.tsx"
+        "path": "/tasks",
+        "componentPath": "/tasks/page.tsx"
     }
 ]

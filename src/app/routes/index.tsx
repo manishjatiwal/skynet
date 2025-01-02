@@ -7,7 +7,6 @@ function AppRoutes() {
         <Suspense fallback={<div>Loading...</div>}>
             <Routes>
                 {routes.map(({ path, componentPath }) => {
-                    console.log(componentPath)
                     const Component = lazy(() => import(`../pages${componentPath}`))
                     return <Route path={path} element={<Component />} />
                 })}
